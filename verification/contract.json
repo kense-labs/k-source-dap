@@ -1,0 +1,8 @@
+{
+  "scope": "调试适配协议（DAP）状态机，管理 paused/running/terminated 状态切换与单步/继续/断电控制，禁止在运行态直接单步执行。",
+  "domain": "3 种调试状态 × 4 类控制命令共 24 组 DAP 状态迁移验证。",
+  "mutant": [
+    "    if cmd == 2 && dbg.state != 1 {",
+    "    if false && cmd == 2 && dbg.state != 1 {"
+  ]
+}
