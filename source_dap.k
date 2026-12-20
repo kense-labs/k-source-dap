@@ -1,7 +1,7 @@
 namespace source_dap;
 
 import std;
-import .internal.core;
+import .internal.source_dap_core;
 
 // state: 0=running, 1=paused, 2=terminated
 struct DebugSession {
@@ -25,7 +25,7 @@ fn dap_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn handle_debug(dbg: DebugSession&, cmd: i64) -> DebugReply {
-    if !core::valid_cmd(cmd) {
+    if !source_dap_core::valid_cmd(cmd) {
         return DebugReply { ok: false, rc: 1, state_after: dbg.state, pc_after: dbg.pc_line };
     }
     if dbg.state == 2 {

@@ -1,4 +1,4 @@
-namespace core;
+namespace source_dap_core;
 
 import std;
 
