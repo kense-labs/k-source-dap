@@ -16,7 +16,7 @@ struct DebugReply {
     pc_after:    i64  = 0,
 }
 
-fn dap_diagnostic(rc: i64) -> const u8[:] {
+inline fn dap_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "unknown_debug_command"; }
     if rc == 2 { return "session_terminated"; }
@@ -24,7 +24,7 @@ fn dap_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_error";
 }
 
-fn handle_debug(dbg: DebugSession&, cmd: i64) -> DebugReply {
+inline fn handle_debug(dbg: DebugSession&, cmd: i64) -> DebugReply {
     if !source_dap_core::valid_cmd(cmd) {
         return DebugReply { ok: false, rc: 1, state_after: dbg.state, pc_after: dbg.pc_line };
     }
